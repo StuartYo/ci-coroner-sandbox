@@ -14,3 +14,5 @@ This repository is the sandbox CI Coroner watches in GitHub mode. `.github/workf
 runs pytest on every push to main and uploads `junit.xml` as the artifact `junit`. When a run
 on main fails, CI Coroner reruns the failing tests, bisects, and opens one pull request or
 issue here. It never merges and never pushes to main.
+
+Usage: `from shop.cart import total`.
