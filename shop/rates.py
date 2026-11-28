@@ -3,7 +3,7 @@ import json
 import os
 import pathlib
 
-DEFAULT_RATES = {"TW": 0.05, "JP": 0.10, "US": 0.0}
+DEFAULT_RATES = {"TW": 0.04, "JP": 0.10, "US": 0.0}
 
 _FAILURES = {
     "connection": lambda src: ConnectionError(
