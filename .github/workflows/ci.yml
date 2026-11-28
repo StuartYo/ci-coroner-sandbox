@@ -18,8 +18,18 @@ jobs:
       - run: python -m pip install pytest==9.2.0
       - name: pytest
         run: python -m pytest -q --tb=short -p no:cacheprovider -o junit_family=xunit1 --junitxml=junit.xml
+      # The same JUnit XML in the job log, between two marker lines: CI Coroner reads it from there
+      # when the artifact is missing (expired, or the account's artifact storage is full).
+      - name: JUnit XML in the log
+        if: always()
+        run: |
+          echo "CORONER-JUNIT-BEGIN"
+          cat junit.xml || true
+          echo
+          echo "CORONER-JUNIT-END"
       - name: upload JUnit XML
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: junit
