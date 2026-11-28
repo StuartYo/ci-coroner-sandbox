@@ -1,7 +1,7 @@
 """Cart arithmetic for the demo shop."""
 from .rates import tax_rate
 
-DISCOUNTS = {"SAVE10": 15, "VIP20": 20, "NONE": 0}
+DISCOUNTS = {"SAVE10": 10, "VIP20": 20, "NONE": 0}
 
 
 def line_total(price, qty):
