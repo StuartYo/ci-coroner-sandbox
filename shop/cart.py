@@ -29,4 +29,4 @@ def total(items, code=None, region="TW"):
 
 def rank_items(items):
     """Most expensive line first; ties keep insertion order."""
-    return sorted(items, key=lambda it: -line_total(*it), reverse=True)
+    return sorted(items, key=lambda it: -line_total(*it))
